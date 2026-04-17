@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physics Playground — 粒子物理沙盒</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <!-- Top bar -->
+  <div id="topbar">
+    <h1>⚛️ Physics Playground</h1>
+    <div class="topbar-actions">
+      <button id="btn-reset" title="重置">🔄</button>
+      <button id="btn-pause" title="暂停/继续">⏸️</button>
+      <button id="btn-help" title="帮助">❓</button>
+    </div>
+  </div>
+
+  <!-- Control panel -->
+  <div id="panel">
+    <div class="panel-section">
+      <h3>🌍 重力</h3>
+      <label>
+        方向 <span id="gravity-angle-val">270°</span>
+        <input type="range" id="gravity-angle" min="0" max="360" value="270" step="1">
+      </label>
+      <label>
+        强度 <span id="gravity-strength-val">0.4</span>
+        <input type="range" id="gravity-strength" min="0" max="2" value="0.4" step="0.01">
+      </label>
+    </div>
+
+    <div class="panel-section">
+      <h3>🧪 世界参数</h3>
+      <label>
+        摩擦力 <span id="friction-val">0.99</span>
+        <input type="range" id="friction" min="0.9" max="1" value="0.99" step="0.001">
+      </label>
+      <label>
+        弹性 <span id="restitution-val">0.6</span>
+        <input type="range" id="restitution" min="0" max="1" value="0.6" step="0.01">
+      </label>
+      <label>
+        粒子大小 <span id="particle-size-val">4</span>
+        <input type="range" id="particle-size" min="2" max="12" value="4" step="1">
+      </label>
+    </div>
+
+    <div class="panel-section">
+      <h3>🖱️ 鼠标模式</h3>
+      <div class="mode-buttons">
+        <button class="mode-btn active" data-mode="attract">🧲 吸引</button>
+        <button class="mode-btn" data-mode="repel">💥 排斥</button>
+        <button class="mode-btn" data-mode="spawn">✨ 生成</button>
+        <button class="mode-btn" data-mode="drag">🖐️ 拖拽</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <h3>🎯 场景</h3>
+      <div class="scene-buttons">
+        <button class="scene-btn" data-scene="rain">🌧️ 粒子雨</button>
+        <button class="scene-btn" data-scene="fountain">⛲ 喷泉</button>
+        <button class="scene-btn" data-scene="fluid">🫧 流体</button>
+        <button class="scene-btn" data-scene="explosion">💥 爆炸</button>
+        <button class="scene-btn" data-scene="orbit">🪐 轨道</button>
+        <button class="scene-btn" data-scene="text">📝 文字碎裂</button>
+      </div>
+    </div>
+
+    <div class="panel-section stats">
+      <span id="fps">FPS: 0</span>
+      <span id="particle-count">粒子: 0</span>
+    </div>
+  </div>
+
+  <!-- Help overlay -->
+  <div id="help-overlay" class="hidden">
+    <div class="help-content">
+      <h2>⚛️ Physics Playground 使用指南</h2>
+      <ul>
+        <li><strong>鼠标点击/拖动</strong> — 根据当前模式产生交互</li>
+        <li><strong>滚轮</strong> — 调整鼠标影响半径</li>
+        <li><strong>空格键</strong> — 暂停/继续</li>
+        <li><strong>R 键</strong> — 重置场景</li>
+        <li><strong>P 键</strong> — 切换控制面板</li>
+        <li><strong>1-6 键</strong> — 快速切换场景</li>
+      </ul>
+      <h3>鼠标模式</h3>
+      <ul>
+        <li>🧲 <strong>吸引</strong> — 粒子被鼠标吸引</li>
+        <li>💥 <strong>排斥</strong> — 粒子被鼠标推开</li>
+        <li>✨ <strong>生成</strong> — 点击产生新粒子</li>
+        <li>🖐️ <strong>拖拽</strong> — 抓住并拖动粒子</li>
+      </ul>
+      <button id="btn-close-help">知道了 ✨</button>
+    </div>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

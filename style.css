@@ -1,0 +1,266 @@
+/* ─── Reset & Base ─── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0f;
+  --panel-bg: rgba(15, 15, 25, 0.92);
+  --accent: #6c5ce7;
+  --accent-glow: rgba(108, 92, 231, 0.3);
+  --text: #e0e0e8;
+  --text-dim: #888;
+  --border: rgba(255, 255, 255, 0.08);
+  --radius: 10px;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: 'SF Pro', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  color: var(--text);
+  cursor: crosshair;
+}
+
+canvas {
+  display: block;
+  width: 100%; height: 100%;
+  position: fixed;
+  top: 0; left: 0;
+}
+
+/* ─── Top Bar ─── */
+#topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: linear-gradient(180deg, rgba(10,10,15,0.95) 0%, rgba(10,10,15,0) 100%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+#topbar h1 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+  pointer-events: auto;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.topbar-actions button {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 36px; height: 36px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: var(--text);
+}
+
+.topbar-actions button:hover {
+  background: rgba(108, 92, 231, 0.2);
+  border-color: var(--accent);
+  transform: scale(1.05);
+}
+
+/* ─── Control Panel ─── */
+#panel {
+  position: fixed;
+  top: 56px; right: 12px;
+  width: 240px;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  z-index: 10;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+}
+
+#panel.hidden {
+  transform: translateX(280px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.panel-section h3 {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+.panel-section label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.panel-section label span {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ─── Range Slider ─── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.1);
+  outline: none;
+  margin-top: 4px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 0 8px var(--accent-glow);
+  transition: transform 0.1s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+}
+
+/* ─── Mode & Scene Buttons ─── */
+.mode-buttons, .scene-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mode-btn, .scene-btn {
+  flex: 1 1 calc(50% - 4px);
+  padding: 6px 4px;
+  font-size: 11px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.mode-btn:hover, .scene-btn:hover {
+  background: rgba(108, 92, 231, 0.15);
+  border-color: var(--accent);
+}
+
+.mode-btn.active {
+  background: rgba(108, 92, 231, 0.25);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ─── Stats ─── */
+.stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+/* ─── Help Overlay ─── */
+#help-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s;
+}
+
+#help-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.help-content {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 32px;
+  max-width: 440px;
+  width: 90%;
+}
+
+.help-content h2 {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.help-content h3 {
+  font-size: 13px;
+  margin: 16px 0 8px;
+  color: var(--accent);
+}
+
+.help-content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.help-content li {
+  font-size: 13px;
+  line-height: 1.8;
+  padding-left: 4px;
+}
+
+.help-content button {
+  display: block;
+  margin: 20px auto 0;
+  padding: 10px 28px;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.help-content button:hover {
+  transform: scale(1.04);
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 600px) {
+  #panel { width: 200px; right: 8px; top: 50px; }
+  #panel.hidden { transform: translateX(230px); }
+}
